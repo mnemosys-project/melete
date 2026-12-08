@@ -16,7 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_package_imports_and_exposes_a_version() -> None:
-    assert melete.__version__
+    # The dotted-count check also rejects an empty version string.
     assert melete.__version__.count(".") == 2
 
 

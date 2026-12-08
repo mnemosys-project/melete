@@ -122,7 +122,8 @@ def written(root: Path, on: date, specs: Sequence[ExerciseSpec]) -> Path:
 
 def document(directory: Path) -> dict[str, object]:
     text = (directory / session.FILENAME).read_text(encoding="utf-8")
-    return json.loads(text)  # type: ignore[no-any-return]
+    data: dict[str, object] = json.loads(text)
+    return data
 
 
 # --------------------------------------------------------------------------
