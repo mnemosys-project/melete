@@ -239,15 +239,13 @@ inferred from the workflow file:
 - `quality / typecheck / 3.14`
 - `test / unit / 3.14`
 - `audit / dependencies / 3.14`
-- `security / codeql`
 - `security / semgrep`
 - `security / trivy`
 - `version / version-bump`
-- `CodeQL`
 - `Semgrep OSS`
 - `Trivy`
 
-All twelve come from `.github/workflows/ci.yml`, which composes the
+All ten come from `.github/workflows/ci.yml`, which composes the
 shared `vergil-actions` reusable workflows at `@v2.1`. The `matrix` and
 `evidence` jobs each of those workflows also emits (`quality / matrix`,
 `test / evidence`, and so on) run on every PR but are **not** required
