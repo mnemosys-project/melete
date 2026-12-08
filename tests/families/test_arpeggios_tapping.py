@@ -21,6 +21,7 @@ stranded without a `TAPPED` ahead of it on the same string and hand.
 from __future__ import annotations
 
 from fractions import Fraction
+from typing import TYPE_CHECKING
 
 import pytest
 from conftest import assert_central_invariant, assert_spelling_sounds_correctly, notes_of
@@ -30,6 +31,10 @@ from melete.families._shared import derive_legato
 from melete.families.arpeggios import generate as _generate
 from melete.instrument import PROFILES
 from melete.score import Attack, Hand, Note, Voice
+
+if TYPE_CHECKING:
+    from melete.layout import LayoutHints
+    from melete.score import Score
 
 BASS6 = PROFILES["bass6"]  # tuning B0 E1 A1 D2 G2 C3 = 23 28 33 38 43 48; span 4
 _OCTAVE = 12
@@ -62,7 +67,7 @@ def params(quality: str, **overrides: object) -> dict[str, object]:
     return {**base, **overrides}
 
 
-def generate(quality: str, **overrides: object):
+def generate(quality: str, **overrides: object) -> tuple[Score, LayoutHints]:
     return _generate(BASS6, params(quality, **overrides))
 
 
@@ -322,7 +327,7 @@ def test_the_tapped_journey_stays_two_handed_and_all_tapped_under_every_pattern(
 # --------------------------------------------------------------------------
 
 
-def seventh_generate(quality: str, **overrides: object):
+def seventh_generate(quality: str, **overrides: object) -> tuple[Score, LayoutHints]:
     """A seventh drawn with `hands == 2`: the new two-hand tapped seventh journey."""
     return generate(quality, hands=2, **overrides)
 

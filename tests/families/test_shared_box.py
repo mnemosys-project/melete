@@ -6,7 +6,7 @@ from melete.instrument import PROFILES
 BASS6 = PROFILES["bass6"]  # tuning B0 E1 A1 D2 G2 C3
 
 
-def test_box_pins_to_the_anchor_not_the_lowest_travel_base():
+def test_box_pins_to_the_anchor_not_the_lowest_travel_base() -> None:
     # Bb1=34 sits at fret 11 on the low B string (index 0); it also sounds at
     # (2, 1) on the A string. Anchored at fret 11, the box must pin it to
     # (0, 11), not drift to the lower-fret A-string position a travel search
@@ -18,7 +18,7 @@ def test_box_pins_to_the_anchor_not_the_lowest_travel_base():
     assert BASS6.tuning[0] + 11 == 34  # invariant
 
 
-def test_box_raises_when_wider_than_one_position():
+def test_box_raises_when_wider_than_one_position() -> None:
     # Two octaves of a pentatonic across three strings cannot fit one hand.
     with pytest.raises(ValueError, match="scales"):
         box(
@@ -31,7 +31,7 @@ def test_box_raises_when_wider_than_one_position():
         )
 
 
-def test_open_string_is_a_valid_position(spec_decision_5=True):
+def test_open_string_is_a_valid_position(spec_decision_5: bool = True) -> None:
     # B0=23 is the open low string. Anchored at the nut, box must place it at
     # fret 0, not reject it — open strings are computed, not special-cased.
     places = box(

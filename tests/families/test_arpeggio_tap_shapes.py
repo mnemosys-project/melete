@@ -35,7 +35,7 @@ _TRIADS = ("maj", "min", "dim", "aug")
 _ROOT_FINGER = {"maj": 2, "aug": 2, "min": 3, "dim": 3}
 
 
-def test_box_has_the_four_fixed_positions():
+def test_box_has_the_four_fixed_positions() -> None:
     # Spec §5 / B0: root, third, fifth, octave-root; strings 0,1,1,2;
     # hands L,L,R,R. Third and right-hand fingers are fixed (1,1,2); the root
     # finger is derived per quality (R2) so the box declares it None.
@@ -46,7 +46,7 @@ def test_box_has_the_four_fixed_positions():
 
 
 @pytest.mark.parametrize("quality", _TRIADS)
-def test_root_finger_is_quality_aware_per_r2(quality):
+def test_root_finger_is_quality_aware_per_r2(quality: str) -> None:
     # F2 / R2: maj & aug root = middle (2); min & dim root = ring (3).
     places = tap.box_places(BASS6, (0, 5), quality)
     root_finger = places[0][3]
@@ -54,7 +54,7 @@ def test_root_finger_is_quality_aware_per_r2(quality):
 
 
 @pytest.mark.parametrize("quality", _TRIADS)
-def test_third_and_right_hand_fingers_are_unchanged(quality):
+def test_third_and_right_hand_fingers_are_unchanged(quality: str) -> None:
     # R2/R3: third = index (1); fifth = index (1); octave-root = middle (2) —
     # fixed across every quality. Only the root finger moves with the quality.
     places = tap.box_places(BASS6, (0, 5), quality)
@@ -65,7 +65,7 @@ def test_third_and_right_hand_fingers_are_unchanged(quality):
 
 
 @pytest.mark.parametrize("quality", _TRIADS)
-def test_box_places_sound_the_triad_chord_tones_with_pitch_preserved(quality):
+def test_box_places_sound_the_triad_chord_tones_with_pitch_preserved(quality: str) -> None:
     root_place = (0, 5)  # E on the low string of the bass, room for the box
     root_pitch = BASS6.tuning[root_place[0]] + root_place[1]
     expected = theory.chord_pitches(root_pitch, quality) + [root_pitch + _OCTAVE]
@@ -79,7 +79,7 @@ def test_box_places_sound_the_triad_chord_tones_with_pitch_preserved(quality):
 
 
 @pytest.mark.parametrize("quality", _TRIADS)
-def test_box_places_frets_are_derived_from_the_fourths_tuning(quality):
+def test_box_places_frets_are_derived_from_the_fourths_tuning(quality: str) -> None:
     # Not tabulated: each fret is the fourths derivation root_fret + i - 5*offset.
     root_place = (0, 5)
     root_fret = root_place[1]
@@ -93,7 +93,7 @@ def test_box_places_frets_are_derived_from_the_fourths_tuning(quality):
         assert fret == root_fret + interval - _FOURTH * position.string_offset
 
 
-def test_box_strings_and_hands_are_identical_across_the_four_triads():
+def test_box_strings_and_hands_are_identical_across_the_four_triads() -> None:
     root_place = (0, 5)
     # Strings and hands are the same for every quality; only the frets and the
     # root finger move.
@@ -109,7 +109,7 @@ def test_box_strings_and_hands_are_identical_across_the_four_triads():
         assert structures[quality] == reference
 
 
-def test_box_places_stamps_the_universal_hands():
+def test_box_places_stamps_the_universal_hands() -> None:
     places = tap.box_places(BASS6, (0, 5), "maj")
     assert [hand for _s, _f, hand, _finger in places] == [
         Hand.LEFT,
@@ -122,14 +122,14 @@ def test_box_places_stamps_the_universal_hands():
     assert [finger for _s, _f, _hand, finger in places] == [2, 1, 1, 2]
 
 
-def test_seventh_quality_raises():
+def test_seventh_quality_raises() -> None:
     # A seventh is in theory.CHORDS but has four tones, so it is not a triad and
     # is refused rather than forced through the one-octave box (spec §2, §9).
     with pytest.raises(ValueError, match="triad"):
         tap.box_places(BASS6, (0, 5), "maj7")
 
 
-def test_unknown_quality_raises():
+def test_unknown_quality_raises() -> None:
     with pytest.raises(ValueError, match="unknown quality"):
         tap.box_places(BASS6, (0, 5), "sus4")
 
@@ -154,7 +154,7 @@ _SEVENTHS = ("maj7", "min7", "dom7", "m7b5", "dim7")
 _FIFTH_FINGER = {"maj7": 3, "dom7": 3, "min7": 3, "m7b5": 2, "dim7": 2}
 
 
-def test_seventh_box_has_the_four_fixed_positions():
+def test_seventh_box_has_the_four_fixed_positions() -> None:
     # R11: root, third, fifth, seventh; string offsets 0,0,1,1; hands L,R,L,R.
     # Root/third/seventh fingers are quality-independent (1,1,2) so they are
     # static; the fifth finger is derived per quality (R2) so the box declares it
@@ -171,7 +171,7 @@ def test_seventh_box_has_the_four_fixed_positions():
 
 
 @pytest.mark.parametrize("quality", _SEVENTHS)
-def test_seventh_box_places_sound_the_chord_tones_with_pitch_preserved(quality):
+def test_seventh_box_places_sound_the_chord_tones_with_pitch_preserved(quality: str) -> None:
     root_place = (0, 5)  # low string of the bass, room for the two-string grid
     root_pitch = BASS6.tuning[root_place[0]] + root_place[1]
     expected = theory.chord_pitches(root_pitch, quality)
@@ -185,7 +185,7 @@ def test_seventh_box_places_sound_the_chord_tones_with_pitch_preserved(quality):
 
 
 @pytest.mark.parametrize("quality", _SEVENTHS)
-def test_seventh_box_frets_are_derived_from_the_fourths_tuning(quality):
+def test_seventh_box_frets_are_derived_from_the_fourths_tuning(quality: str) -> None:
     # Not tabulated: each fret is the fourths derivation root_fret + i - 5*offset.
     root_place = (0, 5)
     root_fret = root_place[1]
@@ -200,7 +200,7 @@ def test_seventh_box_frets_are_derived_from_the_fourths_tuning(quality):
 
 
 @pytest.mark.parametrize("quality", _SEVENTHS)
-def test_seventh_box_stamps_the_two_hand_grid(quality):
+def test_seventh_box_stamps_the_two_hand_grid(quality: str) -> None:
     places = tap.seventh_box_places(BASS6, (0, 5), quality)
     assert [hand for _s, _f, hand, _finger in places] == [
         Hand.LEFT,
@@ -211,7 +211,7 @@ def test_seventh_box_stamps_the_two_hand_grid(quality):
 
 
 @pytest.mark.parametrize("quality", _SEVENTHS)
-def test_seventh_box_fingers_are_derived_per_r2_r3(quality):
+def test_seventh_box_fingers_are_derived_per_r2_r3(quality: str) -> None:
     # R3: root=index(1), third=index(1), seventh=middle(2) — quality-independent.
     # R2: the left-hand fifth finger mirrors its fret gap above the root, so a
     # perfect fifth takes ring(3) and a diminished fifth middle(2).
@@ -221,7 +221,7 @@ def test_seventh_box_fingers_are_derived_per_r2_r3(quality):
 
 
 @pytest.mark.parametrize("quality", _SEVENTHS)
-def test_seventh_box_fifth_finger_is_derived_from_the_interval(quality):
+def test_seventh_box_fifth_finger_is_derived_from_the_interval(quality: str) -> None:
     # Not tabulated per quality: the fifth finger is fifth_interval - 4.
     fifth_interval = theory.CHORDS[quality][2]
     _root, _third, fifth, _seventh = tap.seventh_box_places(BASS6, (0, 5), quality)
@@ -229,7 +229,7 @@ def test_seventh_box_fifth_finger_is_derived_from_the_interval(quality):
 
 
 @pytest.mark.parametrize("quality", _SEVENTHS)
-def test_seventh_box_left_is_lower_fret_right_is_higher(quality):
+def test_seventh_box_left_is_lower_fret_right_is_higher(quality: str) -> None:
     # R11: on each of the two strings the left-hand note is the lower fret and
     # the right-hand note the higher fret.
     root, third, fifth, seventh = tap.seventh_box_places(BASS6, (0, 5), quality)
@@ -244,25 +244,25 @@ def test_seventh_box_left_is_lower_fret_right_is_higher(quality):
 
 
 @pytest.mark.parametrize("quality", _SEVENTHS)
-def test_seventh_box_places_are_on_two_strings(quality):
+def test_seventh_box_places_are_on_two_strings(quality: str) -> None:
     places = tap.seventh_box_places(BASS6, (0, 5), quality)
     assert {string for string, _f, _h, _fin in places} == {0, 1}
 
 
-def test_triad_quality_raises_in_seventh_box():
+def test_triad_quality_raises_in_seventh_box() -> None:
     # A triad has three tones, not a seventh — refused rather than forced through
     # the four-tone two-string grid.
     with pytest.raises(ValueError, match="seventh"):
         tap.seventh_box_places(BASS6, (0, 5), "maj")
 
 
-def test_sixth_quality_raises_in_seventh_box():
+def test_sixth_quality_raises_in_seventh_box() -> None:
     # maj6 is a four-tone chord but not a seventh; the box refuses it (an explicit
     # allowlist of the five seventh qualities, not a tone-count check).
     with pytest.raises(ValueError, match="seventh"):
         tap.seventh_box_places(BASS6, (0, 5), "maj6")
 
 
-def test_unknown_quality_raises_in_seventh_box():
+def test_unknown_quality_raises_in_seventh_box() -> None:
     with pytest.raises(ValueError, match="unknown quality"):
         tap.seventh_box_places(BASS6, (0, 5), "sus4")
