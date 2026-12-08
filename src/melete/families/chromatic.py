@@ -128,7 +128,8 @@ def _permutation(read: Parameters) -> tuple[int, ...]:
             f"or repeated ordering is a different exercise rather than a shorter one"
         )
         raise ValueError(msg)
-    return tuple(value)
+    ordering: tuple[int, ...] = tuple(value)
+    return ordering
 
 
 def _strings(traversal: str, start_string: int, span: int) -> list[int]:
