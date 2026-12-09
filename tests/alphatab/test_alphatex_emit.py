@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 from pathlib import Path
-from typing import cast
+from typing import Any, cast
 
 import pytest
 
@@ -288,7 +288,7 @@ def test_nested_tuplet_flattens_to_the_cumulative_ratio() -> None:
     inner = Tuplet(ratio=(3, 2), notes=[_n(43, 4, _EIGHTH), _n(43, 4, _EIGHTH), _n(43, 4, _EIGHTH)])
     outer = Tuplet(
         ratio=(3, 2),
-        notes=cast("list[Note]", [inner, _n(43, 4, _EIGHTH), _n(43, 4, _EIGHTH)]),
+        notes=cast("Any", [inner, _n(43, 4, _EIGHTH), _n(43, 4, _EIGHTH)]),
     )
     body = emit._measure_bodies([Measure(voice=[outer])], 6, None, {})[0]
     # Three inner leaves at the cumulative 9:4, two outer eighths at 3:2.

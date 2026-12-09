@@ -143,7 +143,7 @@ def test_a_full_bar_of_triplet_eighths_sounds_as_written_quarters_would() -> Non
 def test_tuplet_may_contain_a_tuplet() -> None:
     """The one-level rule was LilyPond-imposed; the port lifts it (melete#87)."""
     inner = _triplet()
-    outer = Tuplet(ratio=(3, 2), notes=cast("list[Note]", [inner, _n(EIGHTH), _n(EIGHTH)]))
+    outer = Tuplet(ratio=(3, 2), notes=cast("Any", [inner, _n(EIGHTH), _n(EIGHTH)]))
     assert outer.notes[0] is inner
 
 
@@ -169,12 +169,12 @@ def test_measure_is_frozen_like_a_score() -> None:
 
 def test_a_tuplet_naming_the_offending_element_rejects_any_foreign_type() -> None:
     with pytest.raises(TypeError, match="element 1"):
-        Tuplet(ratio=(3, 2), notes=cast("list[Note]", [_n(), "rest", _n()]))
+        Tuplet(ratio=(3, 2), notes=cast("Any", [_n(), "rest", _n()]))
 
 
 def test_a_voice_holding_something_other_than_notes_and_tuplets_is_rejected() -> None:
     with pytest.raises(TypeError, match="element 0"):
-        _score(voice=cast("Voice", [[_n()]]))
+        _score(voice=cast("Any", [[_n()]]))
 
 
 def test_a_voice_of_notes_and_tuplets_is_accepted() -> None:
