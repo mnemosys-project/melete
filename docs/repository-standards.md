@@ -59,17 +59,16 @@ of executables, and a missing one fails the stage with a bare
 | Tool           | Stage that requires it |
 | -------------- | ---------------------- |
 | `ruff`         | `lint`                 |
-| `mypy`         | `typecheck`            |
 | `ty`           | `typecheck`            |
 | `pytest`       | `test`                 |
 | `pytest-cov`   | `test`                 |
 | `pip-audit`    | `audit`                |
 | `pip-licenses` | `audit`                |
 
-Typecheck runs **both `ty` and `mypy`**; audit runs **both `pip-audit`
-and `pip-licenses`**. Dropping either member of either pair does not
-relax a check — it breaks the pipeline. Do not prune this group to the
-tools you personally use.
+Typecheck runs **`ty`**; audit runs **both `pip-audit` and
+`pip-licenses`**. Dropping either audit tool does not relax a check — it
+breaks the pipeline. Do not prune this group to the tools you personally
+use.
 
 `uv.lock` is committed and the audit stage runs `uv sync --check
 --frozen` and `uv lock --check`, so a dependency edit that is not
